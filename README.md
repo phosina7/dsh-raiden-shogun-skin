@@ -8,7 +8,7 @@
 > - 项目使用的雷电将军立绘、Q 版立绘、背景与雷元素徽记来自官方作品，仅用于**无偿、非商业**的同人界面展示。相关角色、名称、图像和标识的著作权、商标权等归原权利人所有，本项目不主张拥有这些素材。
 > - **代码采用 MIT 许可；`assets/` 下的图片不适用 MIT**，不得视为可随代码一并复用、再分发或商用。
 > - 本项目不接受赞助、打赏、广告、付费安装或周边售卖，也没有任何收款渠道。
-> - 如权利人认为本项目的素材使用不当，请通过仓库 [Issues](https://github.com/phosina7/dsh--/issues) 联系，维护者会尽快移除相关素材。具体下架步骤见 [MAINTAINING.md](MAINTAINING.md)。
+> - 如权利人认为本项目的素材使用不当，请通过仓库 [Issues](https://github.com/phosina7/dsh-raiden-shogun-skin/issues) 联系，维护者会尽快移除相关素材。具体下架步骤见 [MAINTAINING.md](MAINTAINING.md)。
 
 > **Unofficial fan project.** Not affiliated with, sponsored by, or endorsed by DeepSeek, HoYoverse/miHoYo, or the rights holders of Raiden Shogun. The artwork under `assets/` originates from official works, remains the property of its respective rights holders, and is **not** licensed under the MIT License. It is used only for this free, non-commercial fan interface. No sponsorship, donations, paid installation, advertising, or merchandise sales are accepted. Rights holders may open an issue to request prompt removal.
 
@@ -32,7 +32,7 @@
 1. 克隆本仓库，或下载并解压 ZIP：
 
    ```powershell
-   git clone https://github.com/phosina7/dsh--.git
+   git clone https://github.com/phosina7/dsh-raiden-shogun-skin.git
    ```
 
 2. 在 DSH 的插件管理器中添加该本地目录并启用。交给 Agent 时，使用 `plugin_manager` 的 `install_bundle`，目标填解压后的插件根目录绝对路径。
