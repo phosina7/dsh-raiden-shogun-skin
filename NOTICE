@@ -1,0 +1,37 @@
+Raiden Shogun · Violet Thunder (紫电御前)
+
+This is an unofficial, non-commercial fan skin for DeepSeek Harness. It is not
+affiliated with, sponsored by, or endorsed by DeepSeek, HoYoverse, miHoYo, or
+the rights holders of Raiden Shogun. No authorization from those rights holders
+is claimed for the project or for the bundled artwork.
+
+Code portions:
+  - Theme token derivation is adapted from SolvasHQ/dsh-theme 1.5.0
+    (https://github.com/SolvasHQ/dsh-theme), Copyright (c) 2026 SolvasHQ, MIT.
+  - Skin layering, fixed-dark composition, and compatibility selector patterns
+    reference Small-tailqwq/dsh-deep-whale's maid-atelier 0.4.0-rc.1
+    (https://github.com/Small-tailqwq/dsh-deep-whale), Copyright (c) 2026
+    Small-tailqwq, MIT for code.
+  - All original code in this fork remains under the MIT License in LICENSE.
+
+Artwork:
+  - The four source images in assets/source/ were supplied by the project
+    maintainer: electro.webp, raiden-full.png, atelier-bg.jpg, and
+    raiden-chibi.webp. Per the maintainer, these images originate from official
+    Genshin Impact / HoYoverse works.
+  - The runtime files in assets/runtime/ are copies or transparent-margin crops
+    of those supplied images. The favicon and plugin icon are resized copies of
+    the supplied Electro emblem.
+  - No artwork from maid-atelier is bundled or redistributed here. The supplied
+    artwork is NOT licensed under MIT. Copyright and other rights remain with
+    the respective rights holders; this project claims no ownership or license
+    in that artwork and does not authorize its reuse for other projects.
+  - The artwork is included solely as decoration for this free, non-commercial
+    fan interface. This project accepts no sponsorship, donations, paid
+    installation, advertising, or merchandise sales connected to it.
+  - If a rights holder considers this use inappropriate, please open an issue
+    in the repository so the artwork can be removed promptly. Maintainer
+    removal steps are documented in MAINTAINING.md.
+
+The software is provided "as is", without warranty of any kind. See LICENSE,
+THIRD-PARTY-NOTICES.md, and MAINTAINING.md.

@@ -1,0 +1,503 @@
+/* Raiden Shogun · Violet Thunder
+   One fixed-dark skin for DSH 0.4.0-rc.1. Every selector is owned by the
+   body attribute installed by src/skin.js, so unloading the plugin restores
+   the stock presentation. The stage/column layering follows the public
+   pattern used by Small-tailqwq/dsh-deep-whale's MIT maid-atelier skin. */
+
+html:has(body[data-dsh-raiden-shogun]) {
+  /* The presenter writes an inline color-scheme for the native theme; this
+     one-scheme skin keeps the root dark until it is unloaded. */
+  color-scheme: dark !important;
+  background-color: #07040e;
+}
+
+body[data-dsh-raiden-shogun] {
+  --rsh-gold: #eac77d;
+  --rsh-gold-bright: #f8e7bc;
+  --rsh-violet: #b69cff;
+  --rsh-violet-deep: #6230b5;
+  --rsh-ink: #090512;
+  --rsh-panel: rgba(15, 9, 28, 0.82);
+  --rsh-line-gold: rgba(234, 199, 125, 0.42);
+  --rsh-line-gold-soft: rgba(234, 199, 125, 0.2);
+  --rsh-line-violet: rgba(182, 156, 255, 0.2);
+  color: #f4eeff;
+  background-color: #07040e;
+  color-scheme: dark;
+}
+
+body[data-dsh-raiden-shogun] #root {
+  background: transparent;
+}
+
+body[data-dsh-raiden-shogun] ::selection {
+  background: rgba(182, 156, 255, 0.38);
+  color: #fff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Conversation stage: background and full-body Raiden                         */
+/* -------------------------------------------------------------------------- */
+
+body[data-dsh-raiden-shogun] [class*='centerCol'] {
+  position: relative;
+  background: transparent !important;
+}
+
+body[data-dsh-raiden-shogun] [class*='centerCol'] > [class*='mainPanel'] {
+  position: relative;
+  background: transparent !important;
+}
+
+body[data-dsh-raiden-shogun] [class*='centerCol'] [class*='root'][data-phase] {
+  background: transparent !important;
+}
+
+body[data-dsh-raiden-shogun] [data-rsh-stage] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: #0a0616;
+}
+
+/* Other main panels (Plugins, Settings pages, …) own opaque surfaces and must
+   not have the conversation artwork layered over them. */
+body[data-dsh-raiden-shogun]:not([data-rsh-phase]) [data-rsh-stage] {
+  display: none;
+}
+
+body[data-dsh-raiden-shogun] [data-rsh-art='bg'] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: brightness(0.84) saturate(1.03);
+  transform: scale(1.004);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 500ms ease;
+}
+
+body[data-dsh-raiden-shogun] [data-rsh-stage]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 4, 15, 0.68) 0%, rgba(7, 4, 15, 0.14) 22%, rgba(7, 4, 15, 0) 56%, rgba(7, 4, 15, 0.38) 100%),
+    linear-gradient(90deg, rgba(7, 4, 15, 0.36) 0%, rgba(7, 4, 15, 0) 18%, rgba(7, 4, 15, 0) 78%, rgba(7, 4, 15, 0.3) 100%);
+}
+
+body[data-dsh-raiden-shogun] [data-rsh-art='full'] {
+  position: absolute;
+  right: clamp(-220px, -8vw, -40px);
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  width: auto;
+  height: 82%;
+  max-width: 44%;
+  max-height: none;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 10%, #000 24%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 10%, #000 24%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 28px rgba(132, 85, 232, 0.18));
+  transition:
+    height 620ms cubic-bezier(0.22, 0.78, 0.2, 1),
+    max-width 620ms cubic-bezier(0.22, 0.78, 0.2, 1),
+    opacity 420ms ease,
+    filter 420ms ease;
+}
+
+body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='bg'],
+body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='bg'] {
+  filter: brightness(0.72) saturate(0.98);
+}
+
+body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-stage]::before,
+body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-stage]::before {
+  background:
+    linear-gradient(180deg, rgba(7, 4, 15, 0.74) 0%, rgba(7, 4, 15, 0.28) 24%, rgba(7, 4, 15, 0.12) 56%, rgba(7, 4, 15, 0.5) 100%),
+    linear-gradient(90deg, rgba(7, 4, 15, 0.42) 0%, rgba(7, 4, 15, 0) 20%, rgba(7, 4, 15, 0) 76%, rgba(7, 4, 15, 0.34) 100%);
+}
+
+body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='full'],
+body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='full'] {
+  right: clamp(-160px, -4.5vw, -20px);
+  height: 56%;
+  max-width: 38%;
+  opacity: 0.82;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.28) 13%, #000 30%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.28) 13%, #000 30%);
+  filter:
+    brightness(0.82)
+    saturate(0.96)
+    drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 22px rgba(132, 85, 232, 0.14));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Conversation chrome and readable dark-glass transcript surfaces              */
+/* -------------------------------------------------------------------------- */
+
+body[data-dsh-raiden-shogun] [data-slot='conversation.header'] > header {
+  background: linear-gradient(180deg, rgba(8, 5, 17, 0.8) 0%, rgba(8, 5, 17, 0.38) 72%, rgba(8, 5, 17, 0) 100%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+body[data-dsh-raiden-shogun] [data-phase='hero'] [class*='headline'] {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.58), 0 0 28px rgba(182, 156, 255, 0.24);
+}
+
+/* The active Conversation's sticky composer seat normally paints a full-width
+   opaque band from its top edge downward. Keep that seat transparent so the
+   artwork continues behind the whole column; the card remains the only solid
+   surface. */
+body[data-dsh-raiden-shogun] [data-phase='active'] [data-composer-seat],
+body[data-dsh-raiden-shogun] [data-content-phase='active'] [data-composer-seat] {
+  --dsw-alias-bg-base: transparent;
+  background: none !important;
+}
+
+/* A quiet moving scrim behind the transcript keeps reasoning, tool rows and
+   status copy legible over the illustration while leaving the scene visible. */
+body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-conversation-scroll],
+body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-conversation-scroll] {
+  background: linear-gradient(180deg, rgba(8, 5, 17, 0.27) 0%, rgba(8, 5, 17, 0.36) 100%);
+}
+
+body[data-dsh-raiden-shogun] [data-chat-flow-kind='assistant-step'] > * > * > * > div[class*='markdown'] {
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: min(100%, calc(max(100%, 680px) - 32px));
+  padding: 14px 18px;
+  border: 1px solid rgba(234, 199, 125, 0.3);
+  border-radius: 18px 18px 18px 7px;
+  background: linear-gradient(180deg, rgba(24, 15, 42, 0.86) 0%, rgba(13, 8, 25, 0.83) 100%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(11px) saturate(1.05);
+  backdrop-filter: blur(11px) saturate(1.05);
+}
+
+body[data-dsh-raiden-shogun] :is(
+  [data-chat-flow-kind='user'],
+  [data-chat-flow-kind='steering'],
+  [data-chat-flow-kind='command-input'],
+  [data-chat-flow-kind='question-reply']
+) {
+  --dsw-specific-bubble: rgba(55, 32, 94, 0.94);
+  --dsw-specific-bubble-highlight: rgba(76, 46, 124, 0.96);
+}
+
+/* Composer: one restrained lacquer-and-gold card over the stage. */
+body[data-dsh-raiden-shogun] [data-composer-card] {
+  border: 1px solid rgba(234, 199, 125, 0.56);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(31, 19, 54, 0.88) 0%, rgba(13, 8, 25, 0.86) 100%);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(182, 156, 255, 0.1),
+    inset 0 1px rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+}
+
+body[data-dsh-raiden-shogun] [data-phase='hero'] [data-composer-card] {
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(34, 22, 59, 0.78) 0%, rgba(14, 9, 27, 0.74) 100%);
+}
+
+body[data-dsh-raiden-shogun] [data-composer-card]::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 28px;
+  left: 28px;
+  z-index: 3;
+  height: 1.5px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(234, 199, 125, 0) 0%,
+    rgba(234, 199, 125, 0.72) 20%,
+    var(--rsh-gold-bright) 50%,
+    rgba(234, 199, 125, 0.72) 80%,
+    rgba(234, 199, 125, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(234, 199, 125, 0.32);
+}
+
+body[data-dsh-raiden-shogun] [data-composer-card] [data-composer-input] {
+  color: #f4eeff;
+}
+
+body[data-dsh-raiden-shogun] [data-composer-card] button[class*='primary']:not(:disabled) {
+  border-color: transparent;
+  background: linear-gradient(135deg, #c59b52 0%, #f0d596 100%);
+  color: #211432;
+  box-shadow:
+    0 4px 16px rgba(234, 199, 125, 0.24),
+    inset 0 1px rgba(255, 255, 255, 0.48);
+}
+
+body[data-dsh-raiden-shogun] [data-composer-card] button[class*='primary']:not(:disabled):hover {
+  background: linear-gradient(135deg, #d7af66 0%, #f9e4af 100%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sidebar: lacquer panel, gold corner frame, chibi Raiden at the foot          */
+/* -------------------------------------------------------------------------- */
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] {
+  position: relative;
+  z-index: auto;
+  border-right: 0;
+  background: #0a0616;
+  box-shadow:
+    8px 0 30px rgba(0, 0, 0, 0.36),
+    inset -1px 0 rgba(234, 199, 125, 0.46);
+}
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] > div > [class*='root'] {
+  position: relative;
+  isolation: auto;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 34% at 50% 0%, rgba(119, 77, 203, 0.26) 0%, rgba(119, 77, 203, 0) 72%),
+    linear-gradient(180deg, rgba(18, 10, 35, 0.98) 0%, rgba(9, 5, 19, 0.985) 55%, rgba(14, 8, 27, 0.99) 100%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 8px);
+  box-shadow:
+    inset 9px 0 16px rgba(255, 255, 255, 0.018),
+    inset -8px 0 18px rgba(0, 0, 0, 0.3);
+}
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] > div > [class*='root']::before {
+  content: '';
+  position: absolute;
+  inset: 9px 7px;
+  z-index: 4;
+  border: 1px solid rgba(234, 199, 125, 0.2);
+  border-radius: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--rsh-gold), var(--rsh-gold)) left top / 34px 1.5px no-repeat,
+    linear-gradient(180deg, var(--rsh-gold), var(--rsh-gold)) left top / 1.5px 34px no-repeat,
+    linear-gradient(90deg, var(--rsh-gold), var(--rsh-gold)) right top / 34px 1.5px no-repeat,
+    linear-gradient(180deg, var(--rsh-gold), var(--rsh-gold)) right top / 1.5px 34px no-repeat,
+    linear-gradient(90deg, var(--rsh-gold), var(--rsh-gold)) left bottom / 34px 1.5px no-repeat,
+    linear-gradient(180deg, var(--rsh-gold), var(--rsh-gold)) left bottom / 1.5px 34px no-repeat,
+    linear-gradient(90deg, var(--rsh-gold), var(--rsh-gold)) right bottom / 34px 1.5px no-repeat,
+    linear-gradient(180deg, var(--rsh-gold), var(--rsh-gold)) right bottom / 1.5px 34px no-repeat;
+  opacity: 0.82;
+}
+
+/* Only normal-flow sections become positioned carriers; native overlays such
+   as the scroll fade, tooltips, and menus keep their own geometry and layers. */
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] > div > [class*='root'] > :is(
+  [class*='logoRow'],
+  [class*='newSessionRow'],
+  [class*='scrollRegion'],
+  [class*='footArea']
+) {
+  position: relative;
+  z-index: 2;
+}
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] > div > [class*='root'] > [class*='scrollRegion'] {
+  background: linear-gradient(to bottom, rgba(9, 5, 19, 0) 54%, rgba(9, 5, 19, 0.5) 84%, rgba(9, 5, 19, 0.88) 100%);
+}
+
+body[data-dsh-raiden-shogun] [data-slot='sidebar.workspaces'] [class*='treeBody'] > [class*='list'] {
+  padding-bottom: 154px;
+}
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] > div > [class*='root'] > [class*='footArea'] {
+  border-top: 1px solid rgba(234, 199, 125, 0.16);
+  padding-top: 4px;
+}
+
+body[data-dsh-raiden-shogun] [class*='newSessionRow'] button[class*='newSession'] {
+  border-color: rgba(234, 199, 125, 0.52);
+  background: linear-gradient(135deg, rgba(83, 48, 137, 0.86) 0%, rgba(34, 20, 62, 0.92) 100%);
+  color: #f7efff;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+body[data-dsh-raiden-shogun] [class*='newSessionRow'] button[class*='newSession']:hover {
+  background: linear-gradient(135deg, rgba(105, 62, 166, 0.94) 0%, rgba(45, 26, 80, 0.96) 100%);
+}
+
+body[data-dsh-raiden-shogun] [data-rsh-chibi] {
+  position: absolute;
+  bottom: 88px;
+  left: 50%;
+  z-index: 0;
+  display: block;
+  width: min(66%, 176px);
+  height: auto;
+  max-width: none;
+  opacity: 0.93;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translateX(-50%);
+  filter:
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.46))
+    drop-shadow(0 0 16px rgba(162, 119, 255, 0.18));
+  animation: rsh-chibi-float 8s ease-in-out infinite;
+}
+
+body[data-dsh-raiden-shogun] [class*='frame'][data-sidebar-collapsed] [data-rsh-chibi] {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+body[data-dsh-raiden-shogun] [class*='sidebarCol'] [class*='scrollFade'] {
+  background: linear-gradient(to bottom, rgba(10, 6, 22, 0), #0a0616);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Supplied electro emblem as brand mark / favicon                             */
+/* -------------------------------------------------------------------------- */
+
+img.rsh-electro-mark {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(182, 156, 255, 0.5));
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: rsh-emblem-breathe 6s ease-in-out infinite;
+}
+
+img.rsh-electro-mark[data-rsh-mark='hero'] {
+  filter:
+    drop-shadow(0 0 12px rgba(182, 156, 255, 0.58))
+    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.34));
+}
+
+@keyframes rsh-emblem-breathe {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rsh-chibi-float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Responsive composition                                                      */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1600px) {
+  body[data-dsh-raiden-shogun] [data-rsh-art='full'] {
+    right: clamp(-180px, -6vw, -32px);
+    height: 78%;
+    max-width: 40%;
+    opacity: 0.9;
+  }
+
+  body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='full'],
+  body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='full'] {
+    right: clamp(-130px, -3.6vw, -18px);
+    height: 52%;
+    max-width: 34%;
+    opacity: 0.74;
+  }
+}
+
+@media (max-width: 1280px) {
+  body[data-dsh-raiden-shogun] [data-rsh-art='full'] {
+    right: clamp(-150px, -5vw, -28px);
+    height: 74%;
+    max-width: 40%;
+    opacity: 0.85;
+  }
+
+  body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='full'],
+  body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='full'] {
+    height: 50%;
+    max-width: 34%;
+    opacity: 0.66;
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-dsh-raiden-shogun] [data-rsh-art='full'] {
+    height: 68%;
+    max-width: 54%;
+    opacity: 0.6;
+  }
+
+  body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='full'],
+  body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='full'] {
+    height: 48%;
+    max-width: 44%;
+    opacity: 0.46;
+  }
+}
+
+@media (max-width: 700px) {
+  body[data-dsh-raiden-shogun] [data-rsh-art='full'] {
+    height: 54%;
+    max-width: 64%;
+    opacity: 0.36;
+  }
+
+  body[data-dsh-raiden-shogun][data-rsh-phase='active'] [data-rsh-art='full'],
+  body[data-dsh-raiden-shogun][data-rsh-phase='settling'] [data-rsh-art='full'] {
+    height: 40%;
+    max-width: 54%;
+    opacity: 0.28;
+  }
+
+  body[data-dsh-raiden-shogun] [data-composer-card] {
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-dsh-raiden-shogun] [data-rsh-art='bg'],
+  body[data-dsh-raiden-shogun] [data-rsh-art='full'],
+  body[data-dsh-raiden-shogun] [data-rsh-chibi],
+  img.rsh-electro-mark {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "dsh-raiden-shogun-skin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Violet Thunder — a single fixed-dark Raiden Shogun skin for the DeepSeek Harness web GUI.",
+  "type": "module",
+  "icon": "assets/plugin-icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/phosina7/dsh--#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phosina7/dsh--.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phosina7/dsh--/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skin",
+    "theme",
+    "raiden-shogun",
+    "fixed-dark"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check && node tools/verify.mjs && node tools/verify-runtime.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/plugin-icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "assets/runtime/*",
+    "assets/plugin-icon.png",
+    "assets/favicon.png",
+    "locale/*.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "MAINTAINING.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
