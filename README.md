@@ -6,11 +6,19 @@
 >
 > - 本项目是非官方同人项目，与 DeepSeek、HoYoverse/miHoYo 及雷电将军相关权利人**没有任何关联，未获其授权、赞助或认可**，也不代表官方。
 > - 项目使用的雷电将军立绘、Q 版立绘、背景与雷元素徽记来自官方作品，仅用于**无偿、非商业**的同人界面展示。相关角色、名称、图像和标识的著作权、商标权等归原权利人所有，本项目不主张拥有这些素材。
-> - **代码采用 MIT 许可；`assets/` 下的图片不适用 MIT**，不得视为可随代码一并复用、再分发或商用。
+> - **代码采用 MIT 许可；`assets/` 与 `docs/screenshots/` 下的图片不适用 MIT**，不得视为可随代码一并复用、再分发或商用。
 > - 本项目不接受赞助、打赏、广告、付费安装或周边售卖，也没有任何收款渠道。
 > - 如权利人认为本项目的素材使用不当，请通过仓库 [Issues](https://github.com/phosina7/dsh-raiden-shogun-skin/issues) 联系，维护者会尽快移除相关素材。具体下架步骤见 [MAINTAINING.md](MAINTAINING.md)。
 
-> **Unofficial fan project.** Not affiliated with, sponsored by, or endorsed by DeepSeek, HoYoverse/miHoYo, or the rights holders of Raiden Shogun. The artwork under `assets/` originates from official works, remains the property of its respective rights holders, and is **not** licensed under the MIT License. It is used only for this free, non-commercial fan interface. No sponsorship, donations, paid installation, advertising, or merchandise sales are accepted. Rights holders may open an issue to request prompt removal.
+> **Unofficial fan project.** Not affiliated with, sponsored by, or endorsed by DeepSeek, HoYoverse/miHoYo, or the rights holders of Raiden Shogun. The artwork and preview screenshots under `assets/` and `docs/screenshots/` originate from official works, remain the property of their respective rights holders, and are **not** licensed under the MIT License. They are used only for this free, non-commercial fan interface. No sponsorship, donations, paid installation, advertising, or merchandise sales are accepted. Rights holders may open an issue to request prompt removal.
+
+## 预览
+
+![紫电御前 · 新会话首页](docs/screenshots/home.webp)
+
+![紫电御前 · 活动会话界面](docs/screenshots/chat.webp)
+
+> 预览图拍摄于已安装其他插件的 DSH 环境。侧栏的「插件市场」、输入区的扩展按钮等来自其他插件，不属于本皮肤；无关的窗口悬浮标题与右下角挂件已在上传前遮盖。
 
 ## 效果
 
@@ -42,7 +50,7 @@
 
 ## 素材下架
 
-所有图片都集中在 `assets/` 下，`client.js` 与 `src/` 不内嵌图片。收到权利人通知时，维护者可以删除该目录并推送，使当前分支不再包含图片，同时保留代码文件。Git 历史中的旧副本需要重写历史或删除仓库才能彻底清除，详细步骤见 [MAINTAINING.md](MAINTAINING.md)。
+插件运行使用的图片全部集中在 `assets/` 下，README 预览图位于 `docs/screenshots/` 下，`client.js` 与 `src/` 不内嵌图片。收到权利人通知时，维护者可以删除这两个图片目录并推送，使当前分支不再包含图片，同时保留代码文件。Git 历史中的旧副本需要重写历史或删除仓库才能彻底清除，详细步骤见 [MAINTAINING.md](MAINTAINING.md)。
 
 ## 开发与检查
 

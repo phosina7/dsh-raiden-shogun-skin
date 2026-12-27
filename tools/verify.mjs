@@ -41,14 +41,16 @@ const notice = text('NOTICE');
 assert.ok(readme.includes('非官方同人声明'));
 assert.ok(readme.includes('未获其授权'));
 assert.ok(readme.includes('不接受赞助、打赏、广告、付费安装或周边售卖'));
-assert.ok(readme.includes('`assets/` 下的图片不适用 MIT'));
+assert.ok(readme.includes('`assets/` 与 `docs/screenshots/` 下的图片不适用 MIT'));
+assert.ok(readme.includes('![紫电御前 · 新会话首页](docs/screenshots/home.webp)'));
+assert.ok(readme.includes('![紫电御前 · 活动会话界面](docs/screenshots/chat.webp)'));
 assert.ok(!readme.includes('已获授权'));
 assert.ok(!readme.includes('不会有版权纠纷'));
 assert.ok(readme.includes('MAINTAINING.md'));
 assert.ok(notice.includes('No authorization from those rights holders'));
 assert.ok(notice.includes('originate from official'));
 assert.ok(notice.includes('accepts no sponsorship, donations'));
-assert.ok(text('MAINTAINING.md').includes('git rm -r assets'));
+assert.ok(text('MAINTAINING.md').includes('git rm -r assets docs/screenshots'));
 for (const ignore of ['node_modules/', '.env', '.incoming/', '*.log']) {
   assert.ok(text('.gitignore').includes(ignore), `.gitignore covers ${ignore}`);
 }
@@ -59,9 +61,19 @@ const collectFiles = (directory, prefix = '') => fs.readdirSync(directory, { wit
     ? collectFiles(path.join(directory, entry.name), relative)
     : [relative];
 });
-const artworkOutsideAssets = collectFiles(root).filter((file) => /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(file) && !file.startsWith('assets/'));
-assert.deepEqual(artworkOutsideAssets, [], 'all artwork is isolated under assets/');
-pass('public-release declaration, takedown guide, ignore rules, and artwork isolation are present');
+const artworkOutsideAllowedDirectories = collectFiles(root).filter(
+  (file) => /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(file)
+    && !file.startsWith('assets/')
+    && !file.startsWith('docs/screenshots/'),
+);
+assert.deepEqual(artworkOutsideAllowedDirectories, [], 'runtime artwork lives under assets/ and previews under docs/screenshots/');
+for (const preview of ['docs/screenshots/home.webp', 'docs/screenshots/chat.webp']) {
+  const bytes = read(preview);
+  assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP');
+  assert.ok(bytes.length > 0 && bytes.length < 1024 * 1024, `${preview} is a reasonably sized WebP`);
+}
+pass('public-release declaration, takedown guide, ignore rules, artwork isolation, and preview screenshots are present');
 
 const patch = text('cordis.patch.yml');
 assert.ok(patch.includes('ui-skin-raiden-shogun'));

@@ -22,6 +22,9 @@ Artwork:
   - The runtime files in assets/runtime/ are copies or transparent-margin crops
     of those supplied images. The favicon and plugin icon are resized copies of
     the supplied Electro emblem.
+  - The preview screenshots under docs/screenshots/ are captures of this skin
+    and show the same artwork; they carry the same rights status and are not
+    licensed under MIT.
   - No artwork from maid-atelier is bundled or redistributed here. The supplied
     artwork is NOT licensed under MIT. Copyright and other rights remain with
     the respective rights holders; this project claims no ownership or license

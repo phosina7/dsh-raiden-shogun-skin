@@ -44,6 +44,7 @@
     "assets/runtime/*",
     "assets/plugin-icon.png",
     "assets/favicon.png",
+    "docs/screenshots/*",
     "locale/*.json",
     "README.md",
     "NOTICE",

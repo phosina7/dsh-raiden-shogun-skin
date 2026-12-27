@@ -4,17 +4,17 @@
 
 ## 素材的隔离方式
 
-- 所有图片都位于 `assets/` 下：`assets/source/` 为维护者保留的原图，`assets/runtime/` 为插件实际分发的素材，插件图标与 favicon 也在该目录。
+- 插件运行使用的图片都位于 `assets/` 下：`assets/source/` 为维护者保留的原图，`assets/runtime/` 为插件实际分发的素材，插件图标与 favicon 也在该目录。README 的预览截图位于 `docs/screenshots/`，其中也包含同一批角色素材。
 - `client.js` 与 `src/` 不内嵌任何图片；浏览器只通过 `/skin-assets/raiden-shogun/...` 的同源白名单路由读取运行素材。
 - `assets/` 之外只有代码、文案、测试和图标引用。删除图片不会删除代码实现。
 
 ## 快速下架当前分支的图片
 
 1. 先保留代码分支和工作副本；若正在接受正式的下架通知，不要只关闭 Issue，应直接处理素材。
-2. 在仓库根目录删除全部图片：
+2. 在仓库根目录删除全部图片（包括 README 预览截图）：
 
    ```bash
-   git rm -r assets
+   git rm -r assets docs/screenshots
    ```
 
 3. 提交并推送：
